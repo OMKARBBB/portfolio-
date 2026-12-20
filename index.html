@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omkar Biradar — Aerospace Manufacturing & Metrology</title>
+<meta name="description" content="Portfolio of Omkar Biradar — Mechanical Engineer with 3+ years in aerospace structural assembly, metrology and quality inspection.">
+<style>
+:root{
+  --bg:#070a0f;
+  --surface:#0f141c;
+  --surface-2:#161d28;
+  --ink:#e8eef5;
+  --ink-2:#c2ceda;
+  --muted:#7f8fa3;
+  --line:#1e2836;
+  --accent:#ff6b2c;
+  --accent-2:#ff9a5c;
+  --accent-soft:#2a160b;
+  --ok:#2ed58a;
+  --radius:16px;
+  --shadow:0 12px 40px rgba(0,0,0,.45);
+  --shadow-lg:0 28px 80px rgba(0,0,0,.65);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --max:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);
+  line-height:1.62;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;letter-spacing:-.03em;line-height:1.12}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:.8em;letter-spacing:.05em}
+.muted{color:var(--muted)}
+
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:200;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 14px var(--accent);transition:width .1s linear;
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 26px;border-radius:999px;font-weight:650;font-size:14px;
+  transition:transform .16s ease, filter .16s ease, border-color .16s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn.accent{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 10px 30px rgba(255,107,44,.35)}
+.btn.accent:hover{filter:brightness(1.08)}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--muted);background:var(--surface-2)}
+.btn.sm{padding:9px 17px;font-size:13px}
+
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-size:16px;transition:background .15s ease;flex-shrink:0;
+}
+.icon-btn:hover{background:var(--surface-2)}
+
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,10,15,.82);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;flex-shrink:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;font-size:13px;font-weight:800;
+  box-shadow:0 6px 20px rgba(255,107,44,.4);
+}
+.brand-text{font-size:15.5px}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-links a{
+  padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:550;
+  color:var(--muted);transition:color .15s ease,background .15s ease;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-links a.active{color:var(--accent);background:var(--accent-soft)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.menu-btn{display:none}
+
+.hero{
+  position:relative;overflow:hidden;padding:100px 0 84px;
+  min-height:92vh;display:flex;align-items:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1574100413746-9428b41d2398?auto=format&fit=crop&w=1920&q=80');
+  background-size:cover;background-position:center;
+  opacity:.28;filter:saturate(.7);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 20% 40%,rgba(7,10,15,.96),rgba(7,10,15,.72) 55%,transparent 100%),
+    linear-gradient(180deg,rgba(7,10,15,.35),rgba(7,10,15,.95));
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;width:100%}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+
+.status-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:650;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  backdrop-filter:blur(8px);margin-bottom:24px;
+}
+.status-pill .dot{
+  width:8px;height:8px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 0 4px rgba(46,213,138,.2);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.85)}}
+
+.hero h1{
+  font-size:clamp(40px,6vw,72px);font-weight:830;letter-spacing:-.045em;
+  line-height:1.02;margin-bottom:16px;
+}
+.hero h1 .accent{
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-role{
+  font-family:var(--mono);font-size:clamp(13px,1.5vw,16px);
+  color:var(--accent-2);letter-spacing:.02em;margin-bottom:20px;
+}
+.hero-desc{color:var(--ink-2);font-size:16.5px;max-width:540px;margin-bottom:32px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.hero-stats{display:flex;gap:38px;flex-wrap:wrap}
+.stat b{display:block;font-size:28px;font-weight:820;letter-spacing:-.03em;line-height:1}
+.stat span{font-size:12px;color:var(--muted);font-weight:550}
+
+.hero-visual{position:relative}
+.hero-photo{
+  position:relative;border-radius:22px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow-lg);
+  background:var(--surface);
+  animation:float 7s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.hero-photo img{
+  width:100%;height:420px;object-fit:cover;
+  filter:saturate(.85) contrast(1.05);
+}
+.hero-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(7,10,15,.9));
+}
+.hero-photo-caption{
+  position:absolute;bottom:0;left:0;right:0;z-index:1;padding:22px 24px;
+}
+.hero-photo-caption .tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  color:var(--accent-2);text-transform:uppercase;font-weight:700;
+  margin-bottom:6px;
+}
+.hero-photo-caption b{font-size:16px;font-weight:700;display:block}
+.hero-photo-caption span{font-size:12.5px;color:var(--muted)}
+
+.section{padding:90px 0}
+.section-head{margin-bottom:46px;max-width:660px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--mono);font-size:11.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent);border-radius:2px}
+.section-head h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.04em}
+.section-head p{color:var(--muted);font-size:15.5px;margin-top:12px}
+
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.cap-card{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);
+  transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
+}
+.cap-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.cap-img{height:190px;overflow:hidden;position:relative;background:#161d28}
+.cap-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+  filter:saturate(.8) contrast(1.05);
+}
+.cap-card:hover .cap-img img{transform:scale(1.07)}
+.cap-img::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(7,10,15,.85));
+}
+.cap-body{padding:20px 22px 24px}
+.cap-body .cap-tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent-2);font-weight:700;
+  margin-bottom:8px;
+}
+.cap-body h3{font-size:18px;font-weight:750;margin-bottom:7px}
+.cap-body p{font-size:13.8px;color:var(--muted)}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.proj{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--surface);
+  transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
+  min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.proj:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.proj-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  filter:saturate(.65) contrast(1.05);
+  transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+.proj:hover .proj-bg{transform:scale(1.06)}
+.proj::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,10,15,.15) 0%,rgba(7,10,15,.92) 78%);
+}
+.proj-content{position:relative;z-index:1;padding:28px 26px}
+.proj-content .proj-tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent-2);font-weight:700;
+  margin-bottom:8px;
+}
+.proj-content h3{font-size:21px;font-weight:780;margin-bottom:8px}
+.proj-content p{font-size:14px;color:var(--ink-2);margin-bottom:16px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:7px}
+.proj-tags span{
+  font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;
+  background:rgba(255,255,255,.08);color:var(--ink-2);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.timeline{position:relative;padding-left:36px}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--accent),var(--line) 88%);
+  border-radius:2px;
+}
+.tl-item{position:relative;padding-bottom:46px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-32px;top:7px;width:14px;height:14px;
+  border-radius:50%;background:var(--bg);border:2.5px solid var(--accent);
+  box-shadow:0 0 0 4px rgba(255,107,44,.15);
+  transition:transform .3s ease;
+}
+.tl-item:hover::before{transform:scale(1.2)}
+.tl-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:5px}
+.tl-top h3{font-size:19px;font-weight:750}
+.tl-date{
+  font-family:var(--mono);font-size:11.5px;font-weight:650;
+  padding:4px 11px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);white-space:nowrap;
+}
+.tl-company{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:16px}
+.tl-list li{
+  position:relative;padding-left:22px;margin-bottom:10px;
+  font-size:14.8px;color:var(--ink-2);
+}
+.tl-list li::before{
+  content:"";position:absolute;left:4px;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--accent);opacity:.75;
+}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.skill-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 22px 24px;transition:border-color .25s ease,transform .25s ease;
+}
+.skill-card:hover{border-color:rgba(255,107,44,.35);transform:translateY(-3px)}
+.skill-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.skill-top h4{font-size:15.5px;font-weight:700}
+.skill-top .pct{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent)}
+.skill-card p{font-size:13.2px;color:var(--muted);margin-bottom:15px;min-height:38px}
+.bar{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.bar > i{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transition:width 1.1s cubic-bezier(.22,1,.36,1);
+}
+.software{
+  margin-top:22px;padding:22px 24px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.software h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-right:6px;
+}
+.software span{
+  font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;
+  background:var(--surface-2);color:var(--ink-2);
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.software span:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.edu-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;transition:transform .25s ease,box-shadow .25s ease;
+}
+.edu-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.edu-card .badge{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.11em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);margin-bottom:16px;
+}
+.edu-card h3{font-size:18px;font-weight:750;margin-bottom:6px}
+.edu-card .school{font-size:14.5px;color:var(--ink-2);font-weight:600;margin-bottom:4px}
+.edu-card .meta{font-size:13px;color:var(--muted)}
+.edu-card .score{
+  display:inline-block;margin-top:14px;font-size:12.5px;font-weight:700;
+  padding:5px 12px;border-radius:999px;background:var(--surface-2);color:var(--ok);
+}
+
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.pill-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;
+}
+.pill-panel h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:18px;
+}
+.pill-wrap{display:flex;flex-wrap:wrap;gap:9px}
+.pill-wrap span{
+  font-size:13.2px;font-weight:600;padding:9px 16px;border-radius:999px;
+  background:var(--surface-2);color:var(--ink-2);
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.pill-wrap span:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+
+.contact-inner{
+  background:linear-gradient(135deg,#0f1a28,#0a0f15);
+  border:1px solid var(--line);border-radius:26px;
+  padding:52px 48px;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;
+}
+.contact-inner::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse 80% 80% at 80% 30%,#000,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 80% 30%,#000,transparent 75%);
+}
+.contact-copy{position:relative;z-index:1}
+.contact-copy h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:12px}
+.contact-copy p{color:var(--muted);font-size:15px;margin-bottom:26px;max-width:420px}
+.contact-links{display:flex;flex-direction:column;gap:11px;position:relative;z-index:1}
+.contact-link{
+  display:flex;align-items:center;gap:14px;
+  padding:15px 18px;border-radius:14px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  transition:background .2s ease,transform .2s ease,border-color .2s ease;
+}
+.contact-link:hover{background:rgba(255,255,255,.08);transform:translateX(5px);border-color:rgba(255,107,44,.4)}
+.contact-link .ico{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  font-size:16px;background:rgba(255,255,255,.07);flex-shrink:0;
+}
+.contact-link .txt small{display:block;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.contact-link .txt b{font-size:14.5px;font-weight:650;color:var(--ink);word-break:break-word}
+
+.footer{border-top:1px solid var(--line);padding:32px 0;margin-top:84px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer p{font-size:13px;color:var(--muted)}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font-size:13px;color:var(--muted);transition:color .15s ease}
+.footer-links a:hover{color:var(--accent)}
+
+#toTop{
+  position:fixed;right:22px;bottom:22px;z-index:90;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--ink);color:var(--bg);font-size:18px;
+  display:grid;place-items:center;box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:opacity .3s ease,transform .3s ease,visibility .3s ease;
+}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{background:var(--accent);color:#fff}
+
+[data-reveal]{opacity:1;transform:none}
+body.js [data-reveal]{
+  opacity:0;transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+}
+body.js [data-reveal].in{opacity:1;transform:none}
+
+.resume-modal{
+  position:fixed;inset:0;z-index:300;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:32px 16px;overflow-y:auto;
+  background:rgba(3,5,9,.85);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease;
+}
+.resume-modal.show{opacity:1;visibility:visible}
+.resume-modal-card{
+  position:relative;width:min(820px,100%);
+  background:#fff;color:#111;
+  border-radius:8px;box-shadow:0 40px 120px rgba(0,0,0,.8);
+  transform:translateY(20px) scale(.98);
+  transition:transform .32s cubic-bezier(.22,1,.36,1);
+  margin:auto;
+}
+.resume-modal.show .resume-modal-card{transform:none}
+
+.resume-actions{
+  position:sticky;top:0;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 18px;background:#14120f;color:#fff;
+  border-radius:8px 8px 0 0;
+}
+.resume-actions .title{
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+  text-transform:uppercase;color:#9aa4b2;
+}
+.resume-actions .btns{display:flex;gap:8px;flex-wrap:wrap}
+.resume-actions button{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:999px;
+  font-size:12.5px;font-weight:700;
+  background:rgba(255,255,255,.1);color:#fff;
+  transition:background .18s ease,transform .18s ease;
+}
+.resume-actions button:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.resume-actions button.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;
+}
+.resume-actions button.primary:hover{filter:brightness(1.08)}
+
+.resume-paper{
+  background:#fff;color:#111;padding:44px 48px 52px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size:11pt;line-height:1.55;
+}
+.resume-paper h1{
+  font-family: var(--font);
+  font-size:22pt;font-weight:800;letter-spacing:-.02em;
+  text-align:center;margin-bottom:6pt;color:#111;
+}
+.resume-paper .r-role{
+  text-align:center;font-family:var(--font);
+  font-size:9pt;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#b8460f;margin-bottom:6pt;
+}
+.resume-paper .r-contact{
+  text-align:center;font-family:var(--font);font-size:9.5pt;
+  color:#444;margin-bottom:20pt;padding-bottom:12pt;
+  border-bottom:1.5pt solid #111;
+}
+.resume-paper .r-contact span{white-space:nowrap}
+.resume-paper .r-contact .sep{color:#bbb;margin:0 8pt}
+
+.resume-paper h2{
+  font-family:var(--font);
+  font-size:10pt;font-weight:800;letter-spacing:.15em;
+  text-transform:uppercase;color:#111;
+  margin:18pt 0 8pt;padding-bottom:4pt;
+  border-bottom:.75pt solid #ccc;
+}
+.resume-paper h3{
+  font-family:var(--font);font-size:11pt;font-weight:750;
+  margin:0 0 2pt;color:#111;
+}
+.resume-paper p{margin:0 0 8pt;color:#222}
+.resume-paper ul{margin:0 0 8pt;padding-left:16pt}
+.resume-paper li{
+  margin-bottom:3pt;color:#222;
+  font-size:10.5pt;
+}
+.resume-paper .r-summary{font-size:10.5pt;color:#222;text-align:justify}
+
+.resume-paper .r-skill-table{
+  width:100%;border-collapse:collapse;font-family:var(--font);font-size:9.5pt;
+}
+.resume-paper .r-skill-table td{
+  padding:5pt 8pt;vertical-align:top;border-bottom:.5pt solid #eee;
+}
+.resume-paper .r-skill-table td:first-child{
+  width:28%;font-weight:700;color:#111;white-space:nowrap;
+}
+.resume-paper .r-skill-table td:last-child{color:#333}
+
+.resume-paper .r-job-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:12pt;margin-bottom:2pt;flex-wrap:wrap;
+}
+.resume-paper .r-job-head .r-date{
+  font-family:var(--mono);font-size:9pt;color:#666;
+  white-space:nowrap;font-weight:700;
+}
+.resume-paper .r-company{
+  font-family:var(--font);font-size:10pt;color:#555;
+  font-weight:600;margin-bottom:6pt;
+}
+.resume-paper .r-job{margin-bottom:14pt}
+.resume-paper .r-job:last-child{margin-bottom:0}
+
+.resume-paper .r-two-col{
+  display:grid;grid-template-columns:1fr 1fr;gap:14pt;
+  margin-top:8pt;
+}
+.resume-paper .r-two-col h2{margin-top:0}
+.resume-paper .r-lang{font-family:var(--font);font-size:10pt;color:#222}
+.resume-paper .r-lang b{font-weight:700}
+
+@media (max-width:980px){
+  .hero-grid,.contact-inner,.two-col{grid-template-columns:1fr}
+  .hero{padding:70px 0 60px;min-height:auto}
+  .contact-inner{padding:38px 30px;gap:32px}
+  .section{padding:68px 0}
+}
+@media (max-width:780px){
+  .nav-links{
+    position:fixed;top:72px;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:2px;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    padding:14px 18px 18px;margin:0;
+    box-shadow:var(--shadow);
+    transform:translateY(-14px);opacity:0;visibility:hidden;
+    transition:all .28s cubic-bezier(.22,1,.36,1);
+    z-index:99;
+  }
+  .nav-links.open{transform:none;opacity:1;visibility:visible}
+  .nav-links a{padding:12px 14px;font-size:15px}
+  .menu-btn{display:grid}
+  .brand-text{display:none}
+  .hero h1{font-size:clamp(36px,10vw,52px)}
+  .hero-photo img{height:280px}
+  .hero-stats{gap:24px}
+  .stat b{font-size:24px}
+  .timeline{padding-left:28px}
+  .timeline::before{left:6px}
+  .tl-item::before{left:-27px;width:12px;height:12px}
+  .contact-inner{padding:32px 22px;border-radius:20px}
+  .section-head{margin-bottom:32px}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:14px}
+  .resume-paper{padding:28px 22px 34px}
+  .resume-paper .r-two-col{grid-template-columns:1fr}
+  .resume-actions{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  body.js [data-reveal]{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important;color:#000!important}
+  body > *:not(.resume-modal){display:none!important}
+  #progress,.nav,.footer,#toTop,.hero,.section,.toast{display:none!important}
+
+  .resume-modal{
+    position:static!important;inset:auto!important;
+    display:block!important;opacity:1!important;visibility:visible!important;
+    background:#fff!important;padding:0!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    overflow:visible!important;
+  }
+  .resume-modal-card{
+    width:100%!important;max-width:none!important;
+    box-shadow:none!important;border-radius:0!important;
+    transform:none!important;margin:0!important;
+  }
+  .resume-actions{display:none!important}
+  .resume-paper{
+    padding:0!important;background:#fff!important;color:#000!important;
+    font-size:10.5pt;
+  }
+  .resume-paper .r-job,.resume-paper .r-skill-table tr{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark">OB</span>
+      <span class="brand-text">Omkar Biradar</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <button class="btn sm accent" id="resumeBtn">📄 Resume</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-grid">
+
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="dot"></span> Open to opportunities
+          </div>
+
+          <h1>Omkar <span class="accent">Biradar</span></h1>
+
+          <div class="hero-role">MECHANICAL ENGINEER · PRODUCTION &amp; QUALITY · AEROSPACE MANUFACTURING</div>
+
+          <p class="hero-desc">
+            Mechanical Engineer with 3+ years in manufacturing, production and quality —
+            including aerospace structural assembly for Center Fuselage (CFL) and Elevon
+            programmes. Practical exposure to FARO Arm, FARO Laser Tracker and CMM
+            inspection, focused on accuracy, traceability and process compliance.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn accent">Get in touch</a>
+            <button class="btn ghost" id="heroResumeBtn">📄 View resume</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat"><b>3+</b><span>Years experience</span></div>
+            <div class="stat"><b>2</b><span>Aerospace projects</span></div>
+            <div class="stat"><b>7</b><span>QC tools</span></div>
+            <div class="stat"><b>3</b><span>Languages</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=80"
+                 alt="CNC machining and precision manufacturing"
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+            <div class="hero-photo-caption">
+              <div class="tag">Aerospace Manufacturing</div>
+              <b>Precision in every process.</b>
+              <span>Structural assembly · Metrology · Quality inspection</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">01 — Capabilities</div>
+        <h2>Metrology &amp; inspection instruments.</h2>
+        <p>Hands-on experience with portable CMM, laser tracking and dimensional verification equipment.</p>
+      </div>
+
+      <div class="cap-grid">
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-img">
+            <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?auto=format&fit=crop&w=1200&q=80"
+                 alt="Coordinate measuring machine (CMM) inspection"
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+          </div>
+          <div class="cap-body">
+            <div class="cap-tag">Metrology</div>
+            <h3>FARO Arm / Portable CMM</h3>
+            <p>Dimensional verification, alignment checks and inspection of structural assemblies against engineering drawings and GD&amp;T requirements.</p>
+          </div>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-img">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Laser-de-poursuite-FARO-laser-tracker-vantage2.jpg"
+                 alt="FARO Vantage Laser Tracker"
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+          </div>
+          <div class="cap-body">
+            <div class="cap-tag">Large-volume metrology</div>
+            <h3>FARO Laser Tracker</h3>
+            <p>Alignment, dimensional checks and tooling verification for large aerospace assemblies and jig structures.</p>
+          </div>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-img">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80"
+                 alt="Precision measurement and inspection"
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+          </div>
+          <div class="cap-body">
+            <div class="cap-tag">Inspection</div>
+            <h3>Dimensional &amp; Workmanship Checks</h3>
+            <p>In-process and final inspection, fastener and riveting workmanship, sealant process checks and inspection documentation.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">02 — Projects</div>
+        <h2>Key aerospace project experience.</h2>
+        <p>Structural assembly, tooling and dimensional verification work on live programmes.</p>
+      </div>
+
+      <div class="proj-grid">
+
+        <article class="proj" data-reveal>
+          <div class="proj-bg" style="background-image:url('https://images.unsplash.com/photo-1574100413746-9428b41d2398?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="proj-content">
+            <div class="proj-tag">Center Fuselage</div>
+            <h3>CFL — Center Fuselage</h3>
+            <p>Structural assembly quality inspection, dimensional verification, jig and fixture checks, and calibration support.</p>
+            <div class="proj-tags">
+              <span>Dimensional verification</span>
+              <span>Jig &amp; fixture checks</span>
+              <span>Assembly QC</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-reveal>
+          <div class="proj-bg" style="background-image:url('https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="proj-content">
+            <div class="proj-tag">Tooling</div>
+            <h3>Elevon</h3>
+            <p>Jig erection / erration, jig calibration, dimensional checks and tooling alignment support.</p>
+            <div class="proj-tags">
+              <span>Jig erection</span>
+              <span>Jig calibration</span>
+              <span>Tooling alignment</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">03 — Experience</div>
+        <h2>Where I've worked.</h2>
+        <p>Production, quality and inspection across aerospace and manufacturing.</p>
+      </div>
+
+      <div class="timeline">
+
+        <article class="tl-item" data-reveal>
+          <div class="tl-top">
+            <h3>Production Engineer — Production / Quality &amp; Inspection</h3>
+            <span class="tl-date">2023 – Present</span>
+          </div>
+          <div class="tl-company">VEM Technologies Pvt. Ltd. · Aerospace Manufacturing</div>
+          <ul class="tl-list">
+            <li>Support production and quality-control activities for aerospace structural assemblies, including CFL (Center Fuselage) and Elevon project work.</li>
+            <li>Perform jig erection / erration, fixture alignment, tooling checks and jig calibration to support accurate aircraft assembly.</li>
+            <li>Carry out dimensional verification using FARO Arm / Portable CMM and FARO Laser Tracker; support CMM-related inspection activities.</li>
+            <li>Verify components and assemblies against engineering drawings, GD&amp;T requirements, datums, tolerances and approved work instructions.</li>
+            <li>Conduct or support in-process and final inspection, visual workmanship checks and inspection documentation.</li>
+            <li>Inspect aerospace fastener and riveting workmanship — installation condition, seating, flushness and countersink-related requirements.</li>
+            <li>Support aerospace sealant processes — surface preparation, cleaning, Hysol / sealant mixing, application, finishing and curing-process checks.</li>
+            <li>Identify dimensional deviations and non-conformities, coordinate with production teams and support root-cause analysis and corrective actions.</li>
+            <li>Maintain inspection records and communicate quality concerns to relevant production and quality stakeholders.</li>
+          </ul>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <div class="tl-top">
+            <h3>Quality Supervisor</h3>
+            <span class="tl-date">Approx. 1 year</span>
+          </div>
+          <div class="tl-company">Indo-MIM Pvt. Ltd. · Manufacturing</div>
+          <ul class="tl-list">
+            <li>Supported incoming, in-process and final inspection of manufactured components.</li>
+            <li>Coordinated with production teams to resolve quality issues and maintain product conformity.</li>
+            <li>Maintained quality records and supported inspection activities in line with applicable specifications.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">04 — Skills</div>
+        <h2>Core technical skills.</h2>
+        <p>Hands-on capability across assembly quality, metrology and quality systems.</p>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+
+      <div class="software" data-reveal>
+        <h4>Software &amp; CAD</h4>
+        <span>Siemens NX</span>
+        <span>AutoCAD</span>
+        <span>SolidWorks</span>
+        <span>MS Office</span>
+        <span>Excel</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">05 — Education</div>
+        <h2>Education &amp; certification.</h2>
+        <p>Academic background and additional learning.</p>
+      </div>
+
+      <div class="edu-grid">
+
+        <article class="edu-card" data-reveal>
+          <span class="badge">🎓 Degree</span>
+          <h3>Bachelor of Engineering (B.E.) — Mechanical Engineering</h3>
+          <div class="school">Visvesvaraya Technological University (VTU), Belagavi</div>
+          <div class="meta">Passed: July 2022</div>
+          <span class="score">First Class</span>
+        </article>
+
+        <article class="edu-card" data-reveal>
+          <span class="badge">💻 Certification</span>
+          <h3>Front-End Development Certification</h3>
+          <div class="school">Infocampus Pvt. Ltd.</div>
+          <div class="meta">HTML · CSS · JavaScript · React JS · Bootstrap</div>
+          <span class="score">Completed</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+
+        <div class="pill-panel" data-reveal>
+          <h4>Quality &amp; Workplace Strengths</h4>
+          <div class="pill-wrap">
+            <span>Drawing interpretation</span>
+            <span>Attention to detail</span>
+            <span>Problem-solving</span>
+            <span>Team coordination</span>
+            <span>Documentation</span>
+            <span>Process discipline</span>
+            <span>Continuous learning</span>
+          </div>
+        </div>
+
+        <div class="pill-panel" data-reveal>
+          <h4>Languages</h4>
+          <div class="pill-wrap">
+            <span>Kannada</span>
+            <span>English</span>
+            <span>Hindi</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+
+        <div class="contact-copy" data-reveal>
+          <div class="eyebrow">06 — Contact</div>
+          <h2>Let's talk.</h2>
+          <p>
+            Open to production, quality and inspection roles in aerospace and manufacturing.
+            Reach out by phone or email — I usually reply the same day.
+          </p>
+        </div>
+
+        <div class="contact-links" data-reveal>
+          <a class="contact-link" href="mailto:omkarbiradar4321@gmail.com">
+            <span class="ico">✉️</span>
+            <span class="txt">
+              <small>Email</small>
+              <b>omkarbiradar4321@gmail.com</b>
+            </span>
+          </a>
+
+          <a class="contact-link" href="tel:+919164971261">
+            <span class="ico">📞</span>
+            <span class="txt">
+              <small>Phone</small>
+              <b>+91 91649 71261</b>
+            </span>
+          </a>
+
+          <div class="contact-link">
+            <span class="ico">📍</span>
+            <span class="txt">
+              <small>Location</small>
+              <b>Karnataka, India</b>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Omkar Biradar. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
+
+<div class="resume-modal" id="resumeModal" aria-hidden="true">
+  <div class="resume-modal-card" role="dialog" aria-label="Resume preview">
+
+    <div class="resume-actions">
+      <span class="title">Resume Preview</span>
+      <div class="btns">
+        <button class="primary" id="downloadResumeBtn">⬇ Download PDF</button>
+        <button id="printResumeBtn">🖨 Print</button>
+        <button id="closeResumeBtn">✕ Close</button>
+      </div>
+    </div>
+
+    <div class="resume-paper" id="resumePaper">
+      <h1>OMKAR BIRADAR</h1>
+      <div class="r-role">Mechanical Engineer · Production &amp; Quality · Aerospace Manufacturing</div>
+      <div class="r-contact">
+        <span>📞 +91 91649 71261</span><span class="sep">|</span>
+        <span>✉ omkarbiradar4321@gmail.com</span><span class="sep">|</span>
+        <span>📍 Karnataka, India</span>
+      </div>
+
+      <h2>Professional Summary</h2>
+      <p class="r-summary">
+        Mechanical Engineer with around 3+ years of experience in manufacturing, production
+        and quality, including aerospace structural assembly. Experienced in CFL (Center
+        Fuselage) and Elevon project activities, jig erection/erration and calibration,
+        dimensional inspection, assembly quality and engineering drawing interpretation.
+        Practical exposure to FARO Arm (Portable CMM), FARO Laser Tracker and CMM-related
+        inspection, with a focus on accuracy, traceability, workmanship and process compliance.
+      </p>
+
+      <h2>Core Technical Skills</h2>
+      <table class="r-skill-table">
+        <tr>
+          <td>Aerospace Assembly QC</td>
+          <td>CFL / Center Fuselage, Elevon, structural assembly inspection, fit-up and workmanship checks</td>
+        </tr>
+        <tr>
+          <td>Metrology</td>
+          <td>FARO Arm / Portable CMM, FARO Laser Tracker, CMM exposure, dimensional verification, alignment checks</td>
+        </tr>
+        <tr>
+          <td>Jig &amp; Fixture</td>
+          <td>Jig erection / erration, fixture alignment, datum and locator checks, jig calibration</td>
+        </tr>
+        <tr>
+          <td>Fasteners &amp; Riveting</td>
+          <td>Fastener identification and installation checks, rivet workmanship, countersink and flushness checks</td>
+        </tr>
+        <tr>
+          <td>Sealant Processes</td>
+          <td>Hysol / aerospace sealant surface preparation, mixing, application, finishing and curing-process checks</td>
+        </tr>
+        <tr>
+          <td>Quality Systems</td>
+          <td>Engineering drawings, GD&amp;T, in-process inspection, FAI, final inspection, NCR, RCA, CAPA, 7 QC Tools, AS9100 awareness</td>
+        </tr>
+        <tr>
+          <td>Software &amp; CAD</td>
+          <td>Siemens NX, AutoCAD, SolidWorks, MS Office, Excel</td>
+        </tr>
+      </table>
+
+      <h2>Key Aerospace Project Experience</h2>
+      <p><b>CFL — Center Fuselage:</b> Structural assembly quality inspection, dimensional verification, jig / fixture checks and calibration support.</p>
+      <p><b>Elevon:</b> Jig erection / erration, jig calibration, dimensional checks and tooling alignment support.</p>
+
+      <h2>Professional Experience</h2>
+
+      <div class="r-job">
+        <div class="r-job-head">
+          <h3>Production Engineer — Production / Quality &amp; Inspection</h3>
+          <span class="r-date">2023 – Present</span>
+        </div>
+        <div class="r-company">VEM Technologies Pvt. Ltd. | Aerospace Manufacturing</div>
+        <ul>
+          <li>Support production and quality-control activities for aerospace structural assemblies, including CFL (Center Fuselage) and Elevon project work.</li>
+          <li>Perform jig erection / erration, fixture alignment, tooling checks and jig calibration to support accurate aircraft assembly.</li>
+          <li>Carry out dimensional verification using FARO Arm / Portable CMM and FARO Laser Tracker; support CMM-related inspection activities.</li>
+          <li>Verify components and assemblies against engineering drawings, GD&amp;T requirements, datums, tolerances and approved work instructions.</li>
+          <li>Conduct or support in-process and final inspection, visual workmanship checks and inspection documentation.</li>
+          <li>Inspect aerospace fastener and riveting workmanship — installation condition, seating, flushness and countersink-related requirements.</li>
+          <li>Support aerospace sealant processes — surface preparation, cleaning, Hysol / sealant mixing, application, finishing and curing-process checks.</li>
+          <li>Identify dimensional deviations and non-conformities, coordinate with production teams and support root-cause analysis and corrective actions.</li>
+          <li>Maintain inspection records and communicate quality concerns to relevant production and quality stakeholders.</li>
+        </ul>
+      </div>
+
+      <div class="r-job">
+        <div class="r-job-head">
+          <h3>Quality Supervisor</h3>
+          <span class="r-date">Approx. 1 year</span>
+        </div>
+        <div class="r-company">Indo-MIM Pvt. Ltd. | Manufacturing</div>
+        <ul>
+          <li>Supported incoming, in-process and final inspection of manufactured components.</li>
+          <li>Coordinated with production teams to resolve quality issues and maintain product conformity.</li>
+          <li>Maintained quality records and supported inspection activities in line with applicable specifications.</li>
+        </ul>
+      </div>
+
+      <h2>Education</h2>
+      <div class="r-job">
+        <div class="r-job-head">
+          <h3>Bachelor of Engineering (B.E.) — Mechanical Engineering</h3>
+          <span class="r-date">Passed: July 2022</span>
+        </div>
+        <div class="r-company">Visvesvaraya Technological University (VTU), Belagavi — First Class</div>
+      </div>
+
+      <h2>Certification &amp; Additional Learning</h2>
+      <p><b>Front-End Development Certification</b> — Infocampus Pvt. Ltd. (HTML, CSS, JavaScript, React JS, Bootstrap).</p>
+
+      <div class="r-two-col">
+        <div>
+          <h2>Quality &amp; Workplace Strengths</h2>
+          <p>Drawing interpretation · Attention to detail · Problem-solving · Team coordination · Documentation · Process discipline · Continuous learning</p>
+        </div>
+        <div>
+          <h2>Languages</h2>
+          <p class="r-lang"><b>Kannada</b> · <b>English</b> · <b>Hindi</b></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+document.body.classList.add('js');
+
+const RESUME_PDF = '';
+
+const SKILLS = [
+  {
+    name: 'Aerospace Assembly QC',
+    pct: 92,
+    desc: 'CFL / Center Fuselage, Elevon, structural assembly inspection, fit-up and workmanship checks.'
+  },
+  {
+    name: 'Metrology',
+    pct: 88,
+    desc: 'FARO Arm / Portable CMM, FARO Laser Tracker, CMM exposure, dimensional verification, alignment checks.'
+  },
+  {
+    name: 'Jig & Fixture',
+    pct: 90,
+    desc: 'Jig erection / erration, fixture alignment, datum and locator checks, jig calibration.'
+  },
+  {
+    name: 'Fasteners & Riveting',
+    pct: 86,
+    desc: 'Fastener identification and installation checks, rivet workmanship, countersink and flushness checks.'
+  },
+  {
+    name: 'Sealant Processes',
+    pct: 84,
+    desc: 'Hysol / aerospace sealant surface preparation, mixing, application, finishing and curing-process checks.'
+  },
+  {
+    name: 'Quality Systems',
+    pct: 91,
+    desc: 'Engineering drawings, GD&T, in-process inspection, FAI, final inspection, NCR, RCA, CAPA, 7 QC Tools, AS9100 awareness.'
+  }
+];
+
+function renderSkills() {
+  const grid = document.getElementById('skillsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = SKILLS.map(s => `
+    <article class="skill-card" data-reveal>
+      <div class="skill-top">
+        <h4>${s.name}</h4>
+        <span class="pct">${s.pct}%</span>
+      </div>
+      <p>${s.desc}</p>
+      <div class="bar"><i data-width="${s.pct}"></i></div>
+    </article>
+  `).join('');
+}
+
+function initReveal() {
+  const els = document.querySelectorAll('[data-reveal]');
+  if (!els.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('in'));
+    document.querySelectorAll('.bar > i').forEach(bar => {
+      bar.style.width = (bar.getAttribute('data-width') || 0) + '%';
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('in');
+      el.querySelectorAll('.bar > i').forEach(bar => {
+        const w = bar.getAttribute('data-width') || 0;
+        requestAnimationFrame(() => { bar.style.width = w + '%'; });
+      });
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  els.forEach(el => observer.observe(el));
+
+  setTimeout(() => {
+    els.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add('in');
+        el.querySelectorAll('.bar > i').forEach(bar => {
+          bar.style.width = (bar.getAttribute('data-width') || 0) + '%';
+        });
+      }
+    });
+  }, 100);
+}
+
+function initMenu() {
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  if (!btn || !links) return;
+
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? '✕' : '☰';
+  });
+
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = '☰';
+    });
+  });
+}
+
+function initScrollUI() {
+  const progress = document.getElementById('progress');
+  const toTop = document.getElementById('toTop');
+
+  function update() {
+    const top = window.scrollY;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = height > 0 ? (top / height) * 100 : 0;
+    if (progress) progress.style.width = pct + '%';
+    if (toTop) toTop.classList.toggle('show', top > 420);
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+
+  if (toTop) {
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+}
+
+function initScrollSpy() {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  if (!sections.length || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      links.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+}
+
+function initResume() {
+  const modal       = document.getElementById('resumeModal');
+  const openBtn     = document.getElementById('resumeBtn');
+  const heroBtn     = document.getElementById('heroResumeBtn');
+  const closeBtn    = document.getElementById('closeResumeBtn');
+  const printBtn    = document.getElementById('printResumeBtn');
+  const downloadBtn = document.getElementById('downloadResumeBtn');
+
+  if (!modal) return;
+
+  function handleResumeOpen(e) {
+    if (e) e.preventDefault();
+
+    if (RESUME_PDF) {
+      const a = document.createElement('a');
+      a.href = RESUME_PDF;
+      a.download = RESUME_PDF.split('/').pop() || 'Omkar-Biradar-Resume.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return;
+    }
+
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeResume() {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function printResume() {
+    window.print();
+  }
+
+  if (openBtn)  openBtn.addEventListener('click', handleResumeOpen);
+  if (heroBtn)  heroBtn.addEventListener('click', handleResumeOpen);
+  if (closeBtn) closeBtn.addEventListener('click', closeResume);
+  if (printBtn) printBtn.addEventListener('click', printResume);
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      window.print();
+    });
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeResume();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('show')) closeResume();
+  });
+
+  window.addEventListener('beforeprint', () => {
+    if (!modal.classList.contains('show')) {
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+  });
+}
+
+function initMisc() {
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderSkills();
+  initReveal();
+  initMenu();
+  initScrollUI();
+  initScrollSpy();
+  initResume();
+  initMisc();
+});
+</script>
+</body>
+</html>
