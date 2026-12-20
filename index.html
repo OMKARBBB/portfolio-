@@ -99,7 +99,7 @@ ul{margin:0;padding:0;list-style:none}
   position:absolute;inset:0;
   background-image:url('https://images.unsplash.com/photo-1574100413746-9428b41d2398?auto=format&fit=crop&w=1920&q=80');
   background-size:cover;background-position:center;
-  opacity:.28;filter:saturate(.7);
+  opacity:.24;filter:saturate(.7);
 }
 .hero::after{
   content:"";position:absolute;inset:0;
@@ -109,7 +109,7 @@ ul{margin:0;padding:0;list-style:none}
   pointer-events:none;
 }
 .hero-inner{position:relative;z-index:1;width:100%}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
 
 .status-pill{
   display:inline-flex;align-items:center;gap:9px;
@@ -142,32 +142,66 @@ ul{margin:0;padding:0;list-style:none}
 .stat b{display:block;font-size:28px;font-weight:820;letter-spacing:-.03em;line-height:1}
 .stat span{font-size:12px;color:var(--muted);font-weight:550}
 
-.hero-visual{position:relative}
-.hero-photo{
-  position:relative;border-radius:22px;overflow:hidden;
-  border:1px solid var(--line);box-shadow:var(--shadow-lg);
-  background:var(--surface);
+/* --- Profile portrait card --- */
+.hero-visual{position:relative;display:flex;justify-content:center}
+.profile-card{
+  position:relative;width:min(390px,100%);
+  border-radius:26px;overflow:hidden;
+  background:linear-gradient(160deg,#141d29,#0b1017);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:var(--shadow-lg);
   animation:float 7s ease-in-out infinite;
 }
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
-.hero-photo img{
-  width:100%;height:420px;object-fit:cover;
-  filter:saturate(.85) contrast(1.05);
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.profile-card::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  border-radius:26px;
+  box-shadow:inset 0 0 0 1px rgba(255,107,44,.25);
 }
-.hero-photo::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 40%,rgba(7,10,15,.9));
+.profile-photo-wrap{
+  position:relative;aspect-ratio:4/4.6;overflow:hidden;
+  background:radial-gradient(circle at 50% 25%,#243244,#0e141d);
 }
-.hero-photo-caption{
-  position:absolute;bottom:0;left:0;right:0;z-index:1;padding:22px 24px;
+.profile-photo-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  display:block;
 }
-.hero-photo-caption .tag{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
-  color:var(--accent-2);text-transform:uppercase;font-weight:700;
-  margin-bottom:6px;
+.profile-fallback{
+  display:none;position:absolute;inset:0;
+  place-items:center;text-align:center;
+  background:radial-gradient(circle at 50% 30%,#243244,#0e141d);
 }
-.hero-photo-caption b{font-size:16px;font-weight:700;display:block}
-.hero-photo-caption span{font-size:12.5px;color:var(--muted)}
+.profile-fallback .initials{
+  width:110px;height:110px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;font-size:38px;font-weight:800;
+  display:grid;place-items:center;margin:0 auto 14px;
+  box-shadow:0 12px 30px rgba(255,107,44,.4);
+}
+.profile-fallback b{display:block;font-size:18px;color:#fff}
+.profile-fallback span{font-size:12.5px;color:var(--muted)}
+
+.profile-badge{
+  position:absolute;top:16px;left:16px;z-index:3;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(7,10,15,.78);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:#fff;
+}
+.profile-badge .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--ok);
+}
+
+.profile-meta{
+  position:relative;z-index:3;padding:18px 22px 22px;
+  border-top:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,rgba(7,10,15,.2),rgba(7,10,15,.92));
+}
+.profile-meta .p-name{font-size:19px;font-weight:800;color:#fff;margin-bottom:3px}
+.profile-meta .p-role{font-size:12.5px;color:var(--accent-2);font-family:var(--mono);font-weight:600}
+.profile-meta .p-loc{font-size:12px;color:var(--muted);margin-top:6px}
 
 .section{padding:90px 0}
 .section-head{margin-bottom:46px;max-width:660px}
@@ -447,10 +481,20 @@ body.js [data-reveal].in{opacity:1;transform:none}
 .resume-actions button.primary:hover{filter:brightness(1.08)}
 
 .resume-paper{
-  background:#fff;color:#111;padding:44px 48px 52px;
+  background:#fff;color:#111;padding:40px 48px 52px;
   font-family: Georgia, 'Times New Roman', serif;
   font-size:11pt;line-height:1.55;
 }
+.resume-head{
+  display:flex;align-items:center;gap:18pt;
+  padding-bottom:12pt;margin-bottom:14pt;
+  border-bottom:1.5pt solid #111;
+}
+.resume-head .r-photo{
+  width:74pt;height:92pt;object-fit:cover;object-position:center top;
+  border-radius:4pt;border:1pt solid #ccc;flex-shrink:0;
+}
+.resume-head-text{flex:1;text-align:center}
 .resume-paper h1{
   font-family: var(--font);
   font-size:22pt;font-weight:800;letter-spacing:-.02em;
@@ -458,16 +502,15 @@ body.js [data-reveal].in{opacity:1;transform:none}
 }
 .resume-paper .r-role{
   text-align:center;font-family:var(--font);
-  font-size:9pt;font-weight:700;letter-spacing:.14em;
+  font-size:9pt;font-weight:700;letter-spacing:.13em;
   text-transform:uppercase;color:#b8460f;margin-bottom:6pt;
 }
 .resume-paper .r-contact{
-  text-align:center;font-family:var(--font);font-size:9.5pt;
-  color:#444;margin-bottom:20pt;padding-bottom:12pt;
-  border-bottom:1.5pt solid #111;
+  text-align:center;font-family:var(--font);font-size:9pt;
+  color:#444;
 }
 .resume-paper .r-contact span{white-space:nowrap}
-.resume-paper .r-contact .sep{color:#bbb;margin:0 8pt}
+.resume-paper .r-contact .sep{color:#bbb;margin:0 6pt}
 
 .resume-paper h2{
   font-family:var(--font);
@@ -544,7 +587,6 @@ body.js [data-reveal].in{opacity:1;transform:none}
   .menu-btn{display:grid}
   .brand-text{display:none}
   .hero h1{font-size:clamp(36px,10vw,52px)}
-  .hero-photo img{height:280px}
   .hero-stats{gap:24px}
   .stat b{font-size:24px}
   .timeline{padding-left:28px}
@@ -553,9 +595,11 @@ body.js [data-reveal].in{opacity:1;transform:none}
   .contact-inner{padding:32px 22px;border-radius:20px}
   .section-head{margin-bottom:32px}
   .footer-inner{flex-direction:column;align-items:flex-start;gap:14px}
-  .resume-paper{padding:28px 22px 34px}
+  .resume-paper{padding:26px 20px 34px}
   .resume-paper .r-two-col{grid-template-columns:1fr}
   .resume-actions{flex-direction:column;align-items:flex-start;gap:10px}
+  .resume-head{flex-direction:column;gap:10pt}
+  .resume-head .r-photo{width:82pt;height:102pt}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
@@ -653,16 +697,29 @@ body.js [data-reveal].in{opacity:1;transform:none}
           </div>
         </div>
 
+        <!-- PROFILE PHOTO CARD -->
         <div class="hero-visual">
-          <div class="hero-photo">
-            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=80"
-                 alt="CNC machining and precision manufacturing"
-                 loading="lazy"
-                 onerror="this.style.display='none'">
-            <div class="hero-photo-caption">
-              <div class="tag">Aerospace Manufacturing</div>
-              <b>Precision in every process.</b>
-              <span>Structural assembly · Metrology · Quality inspection</span>
+          <div class="profile-card">
+            <div class="profile-badge"><span class="dot"></span> Available</div>
+
+            <div class="profile-photo-wrap">
+              <img src="profile.jpg"
+                   alt="Omkar Biradar — Mechanical Engineer"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+              <div class="profile-fallback">
+                <div>
+                  <div class="initials">OB</div>
+                  <b>Omkar Biradar</b>
+                  <span>Mechanical Engineer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-meta">
+              <div class="p-name">Omkar Biradar</div>
+              <div class="p-role">Production Engineer · Aerospace Manufacturing</div>
+              <div class="p-loc">📍 Karnataka, India</div>
             </div>
           </div>
         </div>
@@ -968,12 +1025,21 @@ body.js [data-reveal].in{opacity:1;transform:none}
     </div>
 
     <div class="resume-paper" id="resumePaper">
-      <h1>OMKAR BIRADAR</h1>
-      <div class="r-role">Mechanical Engineer · Production &amp; Quality · Aerospace Manufacturing</div>
-      <div class="r-contact">
-        <span>📞 +91 91649 71261</span><span class="sep">|</span>
-        <span>✉ omkarbiradar4321@gmail.com</span><span class="sep">|</span>
-        <span>📍 Karnataka, India</span>
+
+      <div class="resume-head">
+        <img class="r-photo"
+             src="profile.jpg"
+             alt="Omkar Biradar"
+             onerror="this.style.display='none'">
+        <div class="resume-head-text">
+          <h1>OMKAR BIRADAR</h1>
+          <div class="r-role">Mechanical Engineer · Production &amp; Quality · Aerospace Manufacturing</div>
+          <div class="r-contact">
+            <span>📞 +91 91649 71261</span><span class="sep">|</span>
+            <span>✉ omkarbiradar4321@gmail.com</span><span class="sep">|</span>
+            <span>📍 Karnataka, India</span>
+          </div>
+        </div>
       </div>
 
       <h2>Professional Summary</h2>
